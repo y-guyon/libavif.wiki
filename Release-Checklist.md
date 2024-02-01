@@ -47,6 +47,7 @@ This is a helpful checklist on making a new libavif release.
   * Description: Copy the relevant CHANGELOG block ("Added"/"Changed" sections)
   * Click on "Publish release"
 * Some binary artifacts should be added by the CI to the release after some time. Make sure they exist and work.
+* Announce the new release, for example on the av1-discuss@aomedia.org and WG-Storage-and-Transport@groups.aomedia.org mailing lists.
 
 ## Examples
 
