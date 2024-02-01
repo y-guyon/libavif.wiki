@@ -16,6 +16,19 @@ This is a helpful checklist on making a new libavif release.
   ```
 * Run the test suite (`ctest`) in `Release`, `Debug` (with assertions enabled) and sanitized builds. All tests must pass.
 * Reproduce the bugs listed as CHANGELOG entries with the previous release and verify the bugs are fixed in the new release.
+* For a minor or patch release, check there is no API change:
+  ```sh
+  git diff v6.7.7 -- include/avif/avif.h
+  ```
+* For a patch release, check there is no ABI change (`abidiff` is part of `abigail-tools`):
+  ```sh
+  for TAG in v6.7.7 v6.7.x; do \
+    git clone -b ${TAG} --depth 1 https://github.com/AOMediaCodec/libavif.git libavif_${TAG} && \
+    cmake -S libavif_${TAG} -B libavif_${TAG}/build && \
+    cmake --build libavif_${TAG}/build --parallel \
+  ; done && \
+  abidiff libavif_v6.7.7/build/libavif.so libavif_v6.7.x/build/libavif.so
+  ```
 * Update the CHANGELOG
   * Add a new header for the new version. It should look like `## [6.7.8] - 2021-09-22`
   * Add/Update the links at the very bottom of the CHANGELOG. Unreleased should link to the new version `...HEAD`, such as `https://github.com/AOMediaCodec/libavif/compare/v6.7.8...HEAD`, and you must add a new line that links your new version to the range since the last release, such as `[6.7.8]: https://github.com/AOMediaCodec/libavif/compare/v6.7.7...v6.7.8`.
